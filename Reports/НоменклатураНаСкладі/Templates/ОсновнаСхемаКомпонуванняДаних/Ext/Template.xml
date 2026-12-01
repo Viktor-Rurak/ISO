@@ -11,9 +11,9 @@
 			<field>Склад</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Склад</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Склад</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -21,9 +21,9 @@
 			<field>Номенклатура</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Номенклатура</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Номенклатура</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -31,29 +31,49 @@
 			<field>ОдиницяВиміру</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Одиниця виміру</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Одиниця виміру</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>ВидНоменклатури</dataPath>
-			<field>ВидНоменклатури</field>
+			<dataPath>ПочатковийЗалишок</dataPath>
+			<field>ПочатковийЗалишок</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Вид номенклатури</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Початковий залишок</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Кількість</dataPath>
-			<field>Кількість</field>
+			<dataPath>Прихід</dataPath>
+			<field>Прихід</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Кількість</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Прихід</v8:content>
+</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Розхід</dataPath>
+			<field>Розхід</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Розхід</v8:content>
+</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КінцевийЗалишок</dataPath>
+			<field>КінцевийЗалишок</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Кінцевий залишок</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<dataSource>ДжерелоДаних1</dataSource>
@@ -61,15 +81,94 @@
 	Залишки.Склад AS Склад,
 	Залишки.Номенклатура AS Номенклатура,
 	Залишки.Номенклатура.ОдиницяВиміру AS ОдиницяВиміру,
-	Залишки.Номенклатура.ВидНоменклатури AS ВидНоменклатури,
-	Залишки.КількістьBalance AS Кількість
+	Залишки.КількістьOpeningBalance AS ПочатковийЗалишок,
+	Залишки.КількістьReceipt AS Прихід,
+	Залишки.КількістьExpense AS Розхід,
+	Залишки.КількістьClosingBalance AS КінцевийЗалишок
 FROM
-	AccumulationRegister.ЗалишкиНоменклатури.Balance AS Залишки</query>
+	AccumulationRegister.ЗалишкиНоменклатури.BalanceAndTurnovers({(&amp;ПочатокПеріоду)}, {(ENDOFPERIOD(&amp;КінецьПеріоду, DAY))}, Auto, , ) AS Залишки
+{WHERE
+	Залишки.Номенклатура = &amp;Номенклатура,
+	Залишки.Склад = &amp;Склад}</query>
 	</dataSet>
 	<totalField>
-		<dataPath>Кількість</dataPath>
-		<expression>Sum(Кількість)</expression>
+		<dataPath>ПочатковийЗалишок</dataPath>
+		<expression>Sum(ПочатковийЗалишок)</expression>
 	</totalField>
+	<totalField>
+		<dataPath>Прихід</dataPath>
+		<expression>Sum(Прихід)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Розхід</dataPath>
+		<expression>Sum(Розхід)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КінцевийЗалишок</dataPath>
+		<expression>Sum(КінцевийЗалишок)</expression>
+	</totalField>
+	<parameter>
+		<name>ПочатокПеріоду</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Початок періоду</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КінецьПеріоду</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Кінець періоду</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Номенклатура</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Номенклатура</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Номенклатура</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Catalog.Номенклатура.EmptyRef</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Склад</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Склад</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Склади</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Catalog.Склади.EmptyRef</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
 	<settingsVariant>
 		<dcsset:name>Основний</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Основний</dcsset:presentation>
@@ -82,9 +181,50 @@ FROM
 					<dcsset:field>ОдиницяВиміру</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Кількість</dcsset:field>
+					<dcsset:field>ПочатковийЗалишок</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Прихід</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Розхід</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КінцевийЗалишок</dcsset:field>
 				</dcsset:item>
 			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ПочатокПеріоду</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>8284b42a-7bda-4857-a1d2-8d14c25aff12</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>КінецьПеріоду</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>8f148279-4d36-4801-991a-081ca0b69eb7</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Номенклатура</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Catalog.Номенклатура.EmptyRef</dcscor:value>
+					<dcsset:userSettingID>9bbcad79-ffbc-44bd-b34c-f40798a65255</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Склад</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Catalog.Склади.EmptyRef</dcscor:value>
+					<dcsset:userSettingID>e3c505ad-cc4c-41c7-b739-45329e89b06b</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Номенклатура</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
 				<dcsset:groupItems>
 					<dcsset:item xsi:type="dcsset:GroupItemField">
@@ -102,12 +242,12 @@ FROM
 					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
 				</dcsset:selection>
 				<dcsset:item xsi:type="dcsset:StructureItemGroup">
-					<dcsset:order>
-						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
-					</dcsset:order>
-					<dcsset:selection>
-						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
-					</dcsset:selection>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
 				</dcsset:item>
 			</dcsset:item>
 		</dcsset:settings>

@@ -7,13 +7,13 @@
 	<dataSet xsi:type="DataSetQuery">
 		<name>НабірДаних1</name>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Контрагент</dataPath>
-			<field>Контрагент</field>
+			<dataPath>Покупець</dataPath>
+			<field>Покупець</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Покупець</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Покупець</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -21,9 +21,9 @@
 			<field>Кількість</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Кількість</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Кількість</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
@@ -31,18 +31,23 @@
 			<field>Сума</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Сума продажів</v8:content>
-				</v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Сума продажів</v8:content>
+</v8:item>
 			</title>
 		</field>
 		<dataSource>ДжерелоДаних1</dataSource>
 		<query>SELECT
-	Обороти.Контрагент AS Контрагент,
-	Обороти.КількістьTurnover AS Кількість,
-	Обороти.СумаTurnover AS Сума
+	Продажі.Контрагент AS Покупець,
+	SUM(Продажі.Кількість) AS Кількість,
+	SUM(Продажі.Сума) AS Сума
 FROM
-	AccumulationRegister.ПродажіКомпанії.Turnovers AS Обороти</query>
+	AccumulationRegister.ПродажіКомпанії AS Продажі
+{WHERE
+	Продажі.Period &gt;= &amp;ПочатокПеріоду,
+	Продажі.Period &lt;= ENDOFPERIOD(&amp;КінецьПеріоду, DAY)}
+GROUP BY
+	Продажі.Контрагент</query>
 	</dataSet>
 	<totalField>
 		<dataPath>Кількість</dataPath>
@@ -52,13 +57,47 @@ FROM
 		<dataPath>Сума</dataPath>
 		<expression>Sum(Сума)</expression>
 	</totalField>
+	<parameter>
+		<name>ПочатокПеріоду</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Початок періоду</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КінецьПеріоду</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Кінець періоду</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
 	<settingsVariant>
 		<dcsset:name>Основний</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Основний</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
 			<dcsset:selection>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Контрагент</dcsset:field>
+					<dcsset:field>Покупець</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>Кількість</dcsset:field>
@@ -67,6 +106,20 @@ FROM
 					<dcsset:field>Сума</dcsset:field>
 				</dcsset:item>
 			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ПочатокПеріоду</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>7235d9a1-f43b-4077-8ce5-5d6f0e48e757</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>КінецьПеріоду</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>a71c197a-58c0-4f92-b200-d002f9bdaae6</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
 			<dcsset:order>
 				<dcsset:item xsi:type="dcsset:OrderItemField">
 					<dcsset:field>Сума</dcsset:field>

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.9">
+	<Report uuid="c74f2583-74b0-4837-a3b6-db580cf51cc1">
+		<InternalInfo>
+			<xr:GeneratedType name="ReportObject.НайпопулярнішаНоменклатура" category="Object">
+				<xr:TypeId>d4efa2dd-395e-4adb-b1d0-96be5686012a</xr:TypeId>
+				<xr:ValueId>73c52b8b-e6f9-4e1c-893e-470979c037f1</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ReportManager.НайпопулярнішаНоменклатура" category="Manager">
+				<xr:TypeId>cbe70952-3476-4183-ad15-0928085ddf43</xr:TypeId>
+				<xr:ValueId>cdfb29d6-c065-4fa9-8dcd-cf021ba248e6</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>НайпопулярнішаНоменклатура</Name>
+			<Synonym>
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Найпопулярніша номенклатура</v8:content>
+</v8:item>
+			</Synonym>
+			<Comment/>
+			<UseStandardCommands>true</UseStandardCommands>
+			<DefaultForm/>
+			<AuxiliaryForm/>
+			<MainDataCompositionSchema>Report.НайпопулярнішаНоменклатура.Template.ОсновнаСхемаКомпонуванняДаних</MainDataCompositionSchema>
+			<DefaultSettingsForm/>
+			<AuxiliarySettingsForm/>
+			<DefaultVariantForm/>
+			<VariantsStorage/>
+			<SettingsStorage/>
+			<IncludeHelpInContents>false</IncludeHelpInContents>
+			<ExtendedPresentation/>
+			<Explanation/>
+		</Properties>
+		<ChildObjects>
+			<Template>ОсновнаСхемаКомпонуванняДаних</Template>
+		</ChildObjects>
+	</Report>
+</MetaDataObject>

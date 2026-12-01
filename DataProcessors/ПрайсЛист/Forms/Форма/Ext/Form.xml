@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.9">
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<ChildItems>
+		<InputField name="ІмяШляху" id="1">
+			<DataPath>Object.ІмяШляху</DataPath>
+			<Title>
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Вкажіть шлях</v8:content>
+</v8:item>
+			</Title>
+			<ChoiceButton>true</ChoiceButton>
+			<ClearButton>true</ClearButton>
+			<ContextMenu name="ІмяШляхуContextMenu" id="2"/>
+			<ExtendedTooltip name="ІмяШляхуExtendedTooltip" id="3"/>
+			<Events>
+				<Event name="StartChoice">ІмяШляхуStartChoice</Event>
+			</Events>
+		</InputField>
+		<CheckBoxField name="ЗПДВ" id="4">
+			<DataPath>Object.ЗПДВ</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЗПДВContextMenu" id="5"/>
+			<ExtendedTooltip name="ЗПДВExtendedTooltip" id="6"/>
+		</CheckBoxField>
+		<Button name="КнопкаВивантажити" id="7">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.Вивантажити</CommandName>
+			<ExtendedTooltip name="КнопкаВивантажитиExtendedTooltip" id="8"/>
+		</Button>
+		<SpreadSheetDocumentField name="Прайс" id="9">
+			<DataPath>Прайс</DataPath>
+			<TitleLocation>Top</TitleLocation>
+			<ContextMenu name="ПрайсContextMenu" id="10"/>
+			<ExtendedTooltip name="ПрайсExtendedTooltip" id="11"/>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПрайсЛист</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Прайс" id="2">
+			<Title>
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Прайс-лист</v8:content>
+</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Вивантажити" id="1">
+			<Title>
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Вивантажити</v8:content>
+</v8:item>
+			</Title>
+			<Action>Вивантажити</Action>
+		</Command>
+	</Commands>
+</Form>

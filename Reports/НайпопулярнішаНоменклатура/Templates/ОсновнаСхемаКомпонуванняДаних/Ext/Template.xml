@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ДжерелоДаних1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НабірДаних1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Номенклатура</v8:content>
+</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидНоменклатури</dataPath>
+			<field>ВидНоменклатури</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Вид номенклатури</v8:content>
+</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Кількість</dataPath>
+			<field>Кількість</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Продано, кількість</v8:content>
+</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сума</dataPath>
+			<field>Сума</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Продано на суму</v8:content>
+</v8:item>
+			</title>
+		</field>
+		<dataSource>ДжерелоДаних1</dataSource>
+		<query>SELECT
+	Рядки.Номенклатура AS Номенклатура,
+	Рядки.Номенклатура.ВидНоменклатури AS ВидНоменклатури,
+	SUM(Рядки.Кількість) AS Кількість,
+	SUM(Рядки.Сума) AS Сума
+FROM
+	Document.ПродажТоварівПослугПродукції.ТаблицяНоменклатури AS Рядки
+WHERE
+	Рядки.Ref.Posted
+{WHERE
+	Рядки.Ref.Date &gt;= &amp;ПочатокПеріоду,
+	Рядки.Ref.Date &lt;= ENDOFPERIOD(&amp;КінецьПеріоду, DAY)}
+GROUP BY
+	Рядки.Номенклатура,
+	Рядки.Номенклатура.ВидНоменклатури</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Кількість</dataPath>
+		<expression>Sum(Кількість)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Сума</dataPath>
+		<expression>Sum(Сума)</expression>
+	</totalField>
+	<parameter>
+		<name>ПочатокПеріоду</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Початок періоду</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КінецьПеріоду</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+<v8:lang>en</v8:lang>
+<v8:content>Кінець періоду</v8:content>
+</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основний</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основний</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Номенклатура</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидНоменклатури</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Кількість</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сума</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ПочатокПеріоду</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>d1963568-b646-4f44-bdb3-863aac92392b</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>КінецьПеріоду</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>864b7d4b-36f7-4c2e-9fbb-20e6d924dcb1</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Кількість</dcsset:field>
+					<dcsset:orderType>Desc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

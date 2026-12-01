@@ -17,6 +17,9 @@
 			<Content>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.ПродажіКомпанії</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.РейтингПокупців</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ПродажіКомпаніїЗаКонтрагентом</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.НайпопулярнішаНоменклатура</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.ПрайсЛист</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

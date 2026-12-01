@@ -227,7 +227,10 @@
 			<Report>СпівробітникиЗаПідрозділамиПосадами</Report>
 			<Report>МШПВЕксплуатації</Report>
 			<Report>СписаніМШП</Report>
+			<Report>ПродажіКомпаніїЗаКонтрагентом</Report>
+			<Report>НайпопулярнішаНоменклатура</Report>
 			<DataProcessor>ЗавантаженняЦінЗExcel</DataProcessor>
+			<DataProcessor>ПрайсЛист</DataProcessor>
 			<InformationRegister>ЦіниНоменклатури</InformationRegister>
 			<AccumulationRegister>ЗалишкиНоменклатури</AccumulationRegister>
 			<AccumulationRegister>ПродажіКомпанії</AccumulationRegister>
